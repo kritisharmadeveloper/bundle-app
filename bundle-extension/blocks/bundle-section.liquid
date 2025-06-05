@@ -1,0 +1,123 @@
+{{ 'bundle-block.css' | asset_url | stylesheet_tag }}
+
+<div class="bundle-section border-color">
+
+  <div class="section-header">
+    <div class="title">
+      <svg class="btn-color-test svg-desktop-view" xmlns="http://www.w3.org/2000/svg" width="132" height="12" fill="none" viewBox="0 0 132 12">
+        <path fill="#1F3169" d="M.227 6 6 .226 11.774 6 6 11.774.227 6ZM132 6v1H6V5h126v1Z"/>
+      </svg>
+      <svg class="btn-color-test svg-mobile-view" width="59" height="2" viewBox="0 0 59 2" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <line y1="1" x2="59" y2="1" stroke="#1F3169" stroke-width="2"/>
+      </svg>
+
+      <h2 class="ffvcolor">
+        {{ block.settings.main_title }}
+        <span class="ffvbgb-path">{{ block.settings.highlighted_title }}</span>
+      </h2>
+
+      <svg class="btn-color-test svg-desktop-view" xmlns="http://www.w3.org/2000/svg" width="132" height="12" fill="none" viewBox="0 0 132 12">
+        <path fill="#1F3169" d="M131.773 6 126 .226 120.226 6 126 11.774 131.773 6ZM0 6v1h126V5H0v1Z"/>
+      </svg>
+      <svg class="btn-color-test svg-mobile-view" width="59" height="2" viewBox="0 0 59 2" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <line y1="1" x2="59" y2="1" stroke="#1F3169" stroke-width="2"/>
+      </svg>
+    </div>
+  </div>
+
+  <div class="features">
+    <div class="feature-item">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewbox="0 0 23 24" height="24" width="23" class="ffvbgb-svg">
+        <rect fill="{{ block.settings.star_color }}" transform="rotate(-45 0 12.3945)" height="16.17" width="16.17" y="12.3945"></rect>
+        <path fill="#1F3169" d="M6.92969 13.3153L7.84445 12.4005L10.1313 14.6874L15.1625 9.65625L16.0773 10.571L10.1313 16.5169L6.92969 13.3153Z"></path>
+      </svg>
+      <h3 class="ffvcolor">{{ block.settings.feature_text }}</h3>
+    </div>
+  </div>
+
+  <div class="build-bundle">
+
+    <div class="product-images">
+      {% if block.settings.product_image %}
+        <img src="{{ block.settings.product_image | img_url: 'master' }}" alt="{{ block.settings.image_alt | escape }}">
+      {% endif %}
+    </div>
+
+    <div class="mobile-image">
+      {% if block.settings.mobile_image %}
+        <img src="{{ block.settings.mobile_image | img_url: 'master' }}" alt="Mobile product image">
+      {% endif %}
+    </div>
+
+    <a href="{{ block.settings.button_link }}" class="bundle-btn">
+      <svg class="btn-color-test" version="1.1" xmlns="http://www.w3.org/2000/svg" width="238" height="61">
+        <path d="M0 0 C74.91 0 149.82 0 227 0 C226.22074679 3.89626603 225.32698304 7.06836861 223.93359375 10.73828125 C223.53076172 11.80498047 223.12792969 12.87167969 222.71289062 13.97070312 C222.29201172 15.07349609 221.87113281 16.17628906 221.4375 17.3125 C220.80038086 18.99569336 220.80038086 18.99569336 220.15039062 20.71289062 C219.10371244 23.47659146 218.05347135 26.23888301 217 29 C220.3 29.33 223.6 29.66 227 30 C225.1974326 40.81540443 220.0721463 50.81963425 216 61 C141.09 61 66.18 61 -11 61 C-10.22074679 57.10373397 -9.32698304 53.93163139 -7.93359375 50.26171875 C-7.53076172 49.19501953 -7.12792969 48.12832031 -6.71289062 47.02929688 C-6.29201172 45.92650391 -5.87113281 44.82371094 -5.4375 43.6875 C-4.80038086 42.00430664 -4.80038086 42.00430664 -4.15039062 40.28710938 C-3.10371244 37.52340854 -2.05347135 34.76111699 -1 32 C-4.3 31.67 -7.6 31.34 -11 31 C-9.1974326 20.18459557 -4.0721463 10.18036575 0 0 Z M3 3 C-2.05046902 14.82200358 -2.05046902 14.82200358 -6 27 C-2.37 27 1.26 27 5 27 C4.66677734 27.86802246 4.33355469 28.73604492 3.99023438 29.63037109 C2.75759776 32.84600108 1.5279376 36.06273606 0.30029297 39.28027344 C-0.2320421 40.67363368 -0.76556577 42.0665404 -1.30029297 43.45898438 C-2.06789756 45.45845906 -2.83123788 47.45951617 -3.59375 49.4609375 C-4.05458984 50.66540527 -4.51542969 51.86987305 -4.99023438 53.11083984 C-6.10997704 55.80457921 -6.10997704 55.80457921 -6 58 C66.27 58 138.54 58 213 58 C219.0567147 46.29373097 219.0567147 46.29373097 222 34 C218.37 34 214.74 34 211 34 C211.49983398 32.69796631 211.49983398 32.69796631 212.00976562 31.36962891 C213.24240224 28.15399892 214.4720624 24.93726394 215.69970703 21.71972656 C216.2320421 20.32636632 216.76556577 18.9334596 217.30029297 17.54101562 C218.06789756 15.54154094 218.83123788 13.54048383 219.59375 11.5390625 C220.05458984 10.33459473 220.51542969 9.13012695 220.99023438 7.88916016 C222.10997704 5.19542079 222.10997704 5.19542079 222 3 C149.73 3 77.46 3 3 3 Z " fill="#FDFD00" transform="translate(11,0)"/>
+      </svg>
+      <button class="ffvbgb-path">
+        {{ block.settings.button_text }}
+      </button>
+    </a>
+
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Bundle Section",
+  "target": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "main_title",
+      "label": "Main Title",
+      "default": "MIX & MATCH"
+    },
+    {
+      "type": "text",
+      "id": "highlighted_title",
+      "label": "Highlighted Title",
+      "default": "FLAVORS"
+    },
+    {
+      "type": "color",
+      "id": "star_color",
+      "label": "Star Color",
+      "default": "#FEFE00"
+    },
+    {
+      "type": "text",
+      "id": "feature_text",
+      "label": "Feature Text",
+      "default": "Bundle & Save 15% Off + Free Shipping"
+    },
+    {
+      "type": "image_picker",
+      "id": "product_image",
+      "label": "Product Image"
+    },
+    {
+      "type": "text",
+      "id": "image_alt",
+      "label": "Image Alt Text",
+      "default": "Product Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "mobile_image",
+      "label": "Mobile Image"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text",
+      "default": "BUILD YOUR BUNDLE"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button Link"
+
+    }
+  ]
+}
+{% endschema %}

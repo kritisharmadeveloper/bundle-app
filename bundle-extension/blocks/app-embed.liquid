@@ -1,0 +1,22 @@
+{% if block.settings.enable_embed %}
+  <div id="my-app-embed"
+       data-api-key="{{ shop.metafields.my_app.api_key }}"
+       data-shop-domain="{{ shop.permanent_domain }}">
+  </div>
+  {{ 'app-embed.js' | asset_url | script_tag }}
+{% endif %}
+
+{% schema %}
+{
+  "name": "kriti sharma",
+  "target": "body",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enable_embed",
+      "label": "Enable App Embed",
+      "default": true
+    }
+  ]
+}
+{% endschema %}
